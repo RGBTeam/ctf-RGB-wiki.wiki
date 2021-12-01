@@ -3,7 +3,7 @@
 
 # 目录
 ## Crypto
-* 知识点总结
-* 常用库、工具整理
+* [知识点总结](https://github.com/RGBTeam/ctf-wiki/wiki/CRYPTO)
+* [常用库、工具整理](https://github.com/RGBTeam/ctf-wiki/wiki/CRYPTO%E5%B8%B8%E7%94%A8python%E5%BA%93)
 
 #基础操作手册
