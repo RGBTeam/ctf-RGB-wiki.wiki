@@ -30,7 +30,7 @@ git rebase master
 * [PHP利用](https://github.com/RGBTeam/ctf-RGB-wiki/wiki/PHP%E5%88%A9%E7%94%A8)
 * [Python利用](https://github.com/RGBTeam/ctf-RGB-wiki/wiki/python%E5%88%A9%E7%94%A8)
 * [SQL注入payload](https://github.com/RGBTeam/ctf-RGB-wiki/wiki/sql%E6%B3%A8%E5%85%A5)
-* [WEB源码泄漏利用](https://github.com/RGBTeam/ctf-RGB-wiki/wiki/sql%E6%B3%A8%E5%85%A5)
+* [WEB源码泄漏利用](https://github.com/RGBTeam/ctf-RGB-wiki/wiki/web%E6%BA%90%E7%A0%81%E6%B3%84%E6%BC%8F)
 * [文件上传姿势](https://github.com/RGBTeam/ctf-RGB-wiki/wiki/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E5%A7%BF%E5%8A%BF)
 * [命令执行绕过姿势](https://github.com/RGBTeam/ctf-RGB-wiki/wiki/%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C%E7%BB%95%E8%BF%87)
 ## Misc
