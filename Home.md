@@ -36,5 +36,4 @@ git rebase master
 ## Misc
 * [zip加密](https://github.com/RGBTeam/ctf-RGB-wiki/wiki/%E9%9A%90%E5%86%99%E4%B9%8Bzip%E5%8A%A0%E5%AF%86)
 
-![](https://github.com/RGBTeam/ctf-RGB-wiki/blob/main/logo/logo_b1.png)
-![](../../blob/main/logo/logo_b1.png)
+![测试](https://github.com/RGBTeam/ctf-RGB-wiki/blob/main/Reverse/%E9%80%86%E5%90%91%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95.md)
