@@ -41,6 +41,7 @@ github项目地址： https://github.com/kost/dvcs-ripper
 用法示例：
 
 rip-hg.pl -v -u http://www.example.com/.hg/
+
 4、CVS泄露
 CVS是一个C/S系统，多个开发人员通过一个中心版本控制系统来记录文件版本，从而达到保证文件同步的目的。主要是针对 CVS/Root以及CVS/Entries目录，直接就可以看到泄露的信息。
 
@@ -51,11 +52,13 @@ github项目地址：https://github.com/kost/dvcs-ripper.git
 运行示例:
 
 rip-cvs.pl -v -u http://www.example.com/CVS/
+
 5、Bazaar/bzr泄露
 bzr也是个版本控制工具, 虽然不是很热门, 但它也是多平台支持, 并且有不错的图形界面。
 运行示例：
 
 rip-bzr.pl -v -u http://www.example.com/.bzr/
+
 6、网站备份压缩文件
 管理员将网站源代码备份在Web目录下，攻击者通过猜解文件路径，下载备份文件，导致源代码泄露。
 常见的备份文件后缀：
@@ -91,6 +94,7 @@ github项目地址： https://github.com/lijiejie/ds_store_exp
 用法示例：
 
 ds_store_exp.py http://hd.zj.qq.com/themes/galaxyw/.DS_Store
+
 9、SWP 文件泄露
 swp即swap文件，在编辑文件时产生的临时文件，它是隐藏文件，如果程序正常退出，临时文件自动删除，如果意外退出就会保留，文件名为 .filename.swp。
 漏洞利用：直接访问.swp文件，下载回来后删掉末尾的.swp，获得源码文件。
