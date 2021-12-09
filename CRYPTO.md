@@ -14,7 +14,6 @@ $\varphi(n)$​​​​表示，小于等于n的正整数中，与n互质的数
 
 - 已知e/n/c/dp，其中e较小，$dp=d\%(p-1)$​​​
   $$
-  \begin{align}
   &由ed=1(\bmod \varphi)\space 和d=dp(\bmod p-1)有：\\
   &1+k_{1}*(p-1)*(q-1)=e*dp+e*k_{2}*(p-1)\\
   &1+[k_{1}*(q-1)-e*k_{2}]*(p-1) = e*dp\\
@@ -22,7 +21,6 @@ $\varphi(n)$​​​​表示，小于等于n的正整数中，与n互质的数
   &e*dp+x*(p-1)=1\space ①\\
   &dp<p-1\space =>\space e>x\\
   &因此，x遍历(0,e)，找到满足①的x和p值即可
-  \end{align}
   $$
   
 
