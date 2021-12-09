@@ -1,5 +1,33 @@
 # RSA
 
+## 基础知识
+
+### 欧拉函数
+
+$\varphi(n)$​​​​表示，小于等于n的正整数中，与n互质的数的个数，下面给出几个常用公式。
+
+- 若$n$为质数，则$\varphi(n)=n-1$，显然，除了n本身，其他小于$n$的正整数都与$n$互质
+- RSA中常用：因$p$和$q$​都为质数，有$\varphi (pq)=\varphi (p)\varphi (q)=(p-1)(q-1)$
+- 注意质数幂的情况：$\varphi (n)=\varphi (p^{k})=p^{k}-p^{k-1}=(p-1)p^{k-1}$
+
+### 简单数学系列
+
+- 已知e/n/c/dp，其中e较小，$dp=d\%(p-1)$​​​
+  $$
+  \begin{align}
+  &由ed=1(\bmod \varphi)\space 和d=dp(\bmod p-1)有：\\
+  &1+k_{1}*(p-1)*(q-1)=e*dp+e*k_{2}*(p-1)\\
+  &1+[k_{1}*(q-1)-e*k_{2}]*(p-1) = e*dp\\
+  &化简\\
+  &e*dp+x*(p-1)=1\space ①\\
+  &dp<p-1\space =>\space e>x\\
+  &因此，x遍历(0,e)，找到满足①的x和p值即可
+  \end{align}
+  $$
+  
+
+
+
 ## Wiener Attack
 
 该章节示例代码见wiener.py
@@ -27,9 +55,9 @@ $$
 $$
 由ed-k\varphi=1，进一步得到 \frac{e}{\varphi}-\frac{k}{d}=\frac{1}{d\varphi}\\
 推理可验证\left|\frac{e}{n}-\frac{k}{d}\right|<\frac{1}{2d^{2}}\\
-因此\frac{k}{d}必为\frac{e}{n}的某一阶连分数\\
+因此\frac{k}{d}必为\frac{e}{n}的某一阶收敛分数\\
 $$
-从每一阶连分数中提取$k$和$d$的值，带入$ed-k\varphi=1$中求解$\varphi$值后，可得到：
+从每一阶收敛分数中提取$k$和$d$的值，带入$ed-k\varphi=1$中求解$\varphi$值后，可得到：
 $$
 p*q=n\\
 p+q=n-\varphi+1
@@ -48,7 +76,7 @@ $$
 
 连分数也可以脱离wiener attack，直接应用于题目中，主要依据为Legendre’s theorem，下面给出这个理论的描述：
 $$
-a,b互质，若|\alpha-\frac{a}{b}|<\frac{1}{2b^{2}},则\frac{a}{b}必为\alpha的某一阶连分数
+a,b互质，若|\alpha-\frac{a}{b}|<\frac{1}{2b^{2}},则\frac{a}{b}必为\alpha的某一阶收敛分数
 $$
 此时应用条件比较灵活，需根据题目应用。
 
@@ -62,5 +90,48 @@ $$
 $$
 n_1=p_1^{4}q_1,\quad n_2=p_2^{4}q_2,\quad限制了p_2与p_1之间的距离范围
 $$
-考虑$\frac{n_1}{n_2}-\frac{p_1}{p_2}$的值足够小（可自行证明，满足Legendre’s theorem），因此求解$\frac{n_1}{n_2}$​的各级连分数解题。
+考虑$\frac{n_1}{n_2}-\frac{p_1}{p_2}$的值足够小（可自行证明，满足Legendre’s theorem），因此求解$\frac{n_1}{n_2}$​的各级收敛分数解题。
+
+# 离散对数问题
+
+【描述】
+
+$y=g^{x} \bmod p$​
+
+
+
+## 算法
+
+### 通用算法
+
+```
+sage:
+discrete_log(a,base,ord,operation)
+#
+```
+
+### 离散对数的Pollard-Rho算法
+
+启发式算法，可能会失败，时间复杂度$\mathcal{O}(\sqrt{p})$​​​
+
+```
+sage:
+discrete_log_rho(a,base,ord,operation)
+```
+
+### 离散对数的Pollard-kangaroo算法
+
+如果知道$x$的范围，可以继续缩减时间复杂度到$\mathcal{O}(\sqrt{(b-a)})$​
+
+```
+sage:
+discrete_log_lambda(a,base,bounds,operation)
+#example
+discrete_log_lambda(y,mod(g,p),(x_min,x_max))
+#或者
+k = GF(p)
+yfield = k(y)
+gfield = k(g)
+discrete_log_lambda(yfield,gfield,(x_min,x_max))
+```
 
